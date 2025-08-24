@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Undangan Ersa & Partner</title>
+  <meta name="description" content="Undangan pernikahan digital – Ersa & Partner" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#faf7f3;          /* latar lembut */
+      --card:#ffffff;         /* kartu */
+      --ink:#2c2c2c;          /* teks utama */
+      --muted:#6f6f6f;        /* teks sekunder */
+      --primary:#8b5cf6;      /* ungu elegan */
+      --primary-ink:#fff;     /* teks di atas primary */
+      --ring:#e9e2d6;         /* garis halus */
+      --accent:#f3ede3;       /* aksen */
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:980px;margin:0 auto;padding:24px}
+    .nav{position:sticky;top:0;background:rgba(250,247,243,.8);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--ring);z-index:20}
+    .nav .inner{display:flex;align-items:center;justify-content:space-between;padding:12px 24px}
+    .nav .brand{font-family:"Playfair Display",serif;font-weight:700;font-size:20px}
+    .nav .actions{display:flex;gap:10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border-radius:14px;border:1px solid var(--ring);background:var(--card);cursor:pointer;font-weight:600;transition:.2s}
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{background:var(--primary);color:var(--primary-ink);border-color:transparent}
+    .btn.ghost{background:transparent}
+
+    .hero{position:relative;isolation:isolate}
+    .hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center}
+    .card{background:var(--card);border:1px solid var(--ring);border-radius:24px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+    .hero .card{padding:28px}
+    .badge{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--accent);border:1px solid var(--ring);font-size:12px;color:var(--muted);font-weight:600}
+    .title{font-family:"Playfair Display",serif;font-weight:700;line-height:1.1;margin:8px 0}
+    .title.xl{font-size:44px}
+    .subtitle{color:var(--muted);font-weight:500}
+
+    .to-line{margin-top:12px;padding:12px 14px;border-radius:12px;background:linear-gradient(0deg,#fff, #fff) padding-box,linear-gradient(90deg,rgba(139,92,246,.5),rgba(139,92,246,0)) border-box;border:1px solid transparent}
+    .to-line small{color:var(--muted)}
+
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+    .section{padding:32px 0}
+    .section .head{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px}
+    .section h2{font-family:"Playfair Display",serif;margin:0;font-size:28px}
+    .muted{color:var(--muted)}
+
+    .detail{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .pill{padding:16px;border:1px dashed var(--ring);border-radius:18px;background:#fff}
+
+    .countdown{display:flex;gap:10px;flex-wrap:wrap}
+    .cd-box{min-width:70px;text-align:center;padding:14px;border-radius:16px;background:var(--accent);border:1px solid var(--ring)}
+    .cd-box .num{font-size:22px;font-weight:700}
+    .cd-box .lbl{font-size:12px;color:var(--muted)}
+
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .gallery img{border-radius:16px;border:1px solid var(--ring)}
+
+    .footer{margin-top:32px;padding:20px;text-align:center;color:var(--muted)}
+
+    @media (max-width:920px){
+      .hero .wrap{grid-template-columns:1fr}
+      .detail{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .title.xl{font-size:36px}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="inner">
+      <div class="brand">Undangan</div>
+      <div class="actions">
+        <a href="#acara" class="btn ghost">Detail</a>
+        <button id="btn-play" class="btn">Putar Musik ▷</button>
+        <button id="btn-share" class="btn">Salin Link</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero section">
+      <div class="wrap">
+        <div class="card">
+          <span class="badge">Dengan memohon rahmat Allah SWT</span>
+          <h1 class="title xl">Ersa & Partner</h1>
+          <p class="subtitle">Mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara kami.</p>
+
+          <div class="to-line">
+            <small>Kepada Yth.</small>
+            <div style="font-weight:700;font-size:18px" id="guest-name">Tamu Spesial</div>
+          </div>
+
+          <div class="section" id="acara">
+            <div class="head">
+              <h2>Waktu & Tempat</h2>
+              <span class="muted">Simpan tanggalnya ya!</span>
+            </div>
+            <div class="detail">
+              <div class="pill">
+                <div style="font-weight:700">Tanggal</div>
+                <div id="tgl-display">Sabtu, 18 Oktober 2025</div>
+              </div>
+              <div class="pill">
+                <div style="font-weight:700">Waktu</div>
+                <div id="waktu-display">10.00 – 13.00 WIB</div>
+              </div>
+              <div class="pill">
+                <div style="font-weight:700">Lokasi</div>
+                <div id="lokasi-display">Aula Serbaguna, Bandung</div>
+              </div>
+            </div>
+
+            <!-- Countdown -->
+            <div style="margin-top:16px">
+              <div class="countdown" id="countdown">
+                <div class="cd-box"><div class="num" id="cd-d">0</div><div class="lbl">Hari</div></div>
+                <div class="cd-box"><div class="num" id="cd-h">0</div><div class="lbl">Jam</div></div>
+                <div class="cd-box"><div class="num" id="cd-m">0</div><div class="lbl">Menit</div></div>
+                <div class="cd-box"><div class="num" id="cd-s">0</div><div class="lbl">Detik</div></div>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-top:16px">
+              <a id="btn-maps" class="btn" href="#" target="_blank" rel="noopener">Lihat Lokasi</a>
+              <a id="btn-rsvp" class="btn primary" href="#" target="_blank" rel="noopener">Konfirmasi via WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:0;overflow:hidden">
+          <!-- Gambar sampul: ganti src sesuai kebutuhan -->
+          <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=1400&auto=format&fit=crop" alt="Cover" />
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERI -->
+    <section class="section">
+      <div class="head">
+        <h2>Galeri</h2>
+        <span class="muted">Beberapa momen bahagia</span>
+      </div>
+      <div class="gallery">
+        <!-- Ganti src dengan foto kamu -->
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop" alt="Galeri 1">
+        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=1400&auto=format&fit=crop" alt="Galeri 2">
+        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=1200&auto=format&fit=crop" alt="Galeri 3">
+        <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?q=80&w=1200&auto=format&fit=crop" alt="Galeri 4">
+        <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=1200&auto=format&fit=crop" alt="Galeri 5">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop" alt="Galeri 6">
+      </div>
+    </section>
+
+    <!-- UCAPAN & DOA (opsional, link ke WA) -->
+    <section class="section">
+      <div class="head">
+        <h2>Ucapan</h2>
+        <span class="muted">Kirimkan doa & ucapan terbaik</span>
+      </div>
+      <div class="grid-2">
+        <a id="btn-ucapan" class="btn" href="#" target="_blank" rel="noopener">Tulis Ucapan via WhatsApp</a>
+        <button class="btn ghost" id="btn-add-calendar">Simpan ke Kalender</button>
+      </div>
+    </section>
+
+    <!-- INFORMASI HADIAH (opsional) -->
+    <section class="section">
+      <div class="head">
+        <h2>Hadiah</h2>
+        <span class="muted">Tanpa mengurangi rasa hormat, Anda dapat mengirimkan hadiah</span>
+      </div>
+      <div class="pill">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+          <div><strong>Rek BCA</strong> 123456789 a.n. Ersa</div>
+          <button class="btn" id="copy-rek">Salin Nomor</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">Terima kasih atas doa dan kehadirannya. – Ersa & Partner</div>
+  </main>
+
+  <!-- Audio (opsional): ganti src dengan musik bebas lisensi -->
+  <audio id="bgm" src="https://cdn.pixabay.com/download/audio/2022/10/10/audio_3a3e3b9f0d.mp3?filename=calm-music-ambient-123477.mp3" preload="none"></audio>
+
+  <script>
+    // ======================
+    // KONFIGURASI CEPAT
+    // ======================
+    const CONFIG = {
+      pasangan: "Ersa & Partner",
+      tanggalISO: "2025-10-18T10:00:00+07:00", // format ISO, sesuaikan zona waktu
+      tanggalDisplay: "Sabtu, 18 Oktober 2025",
+      waktuDisplay: "10.00 – 13.00 WIB",
+      lokasiDisplay: "Aula Serbaguna, Bandung",
+      mapsUrl: "https://maps.google.com/?q=Aula%20Serbaguna%20Bandung",
+      waNumber: "6281234567890", // tanpa tanda +
+      ucapanWA: "Assalamualaikum, selamat untuk Ersa & Partner!",
+      rekening: "123456789"
+    };
+
+    // Set tampilan awal dari CONFIG
+    document.title = `Undangan ${CONFIG.pasangan}`;
+    document.getElementById('tgl-display').textContent = CONFIG.tanggalDisplay;
+    document.getElementById('waktu-display').textContent = CONFIG.waktuDisplay;
+    document.getElementById('lokasi-display').textContent = CONFIG.lokasiDisplay;
+
+    // ======================
+    // Nama tamu dari URL: ?to=Nama%20Tamu
+    // ======================
+    function getParam(name){
+      const url = new URL(window.location.href);
+      return url.searchParams.get(name);
+    }
+    function titleCase(str){
+      return str.replace(/\+/g,' ').replace(/_/g,' ').toLowerCase().replace(/\b\w/g, c=>c.toUpperCase());
+    }
+    const guest = getParam('to');
+    const guestName = guest ? titleCase(decodeURIComponent(guest)) : 'Tamu Spesial';
+    document.getElementById('guest-name').textContent = guestName;
+
+    // ======================
+    // Countdown
+    // ======================
+    const target = new Date(CONFIG.tanggalISO).getTime();
+    function pad(n){return n.toString().padStart(2,'0')}
+    function tick(){
+      const now = Date.now();
+      let diff = Math.max(0, target - now);
+      const d = Math.floor(diff / (1000*60*60*24)); diff -= d*24*60*60*1000;
+      const h = Math.floor(diff / (1000*60*60)); diff -= h*60*60*1000;
+      const m = Math.floor(diff / (1000*60)); diff -= m*60*1000;
+      const s = Math.floor(diff / 1000);
+      document.getElementById('cd-d').textContent = d;
+      document.getElementById('cd-h').textContent = pad(h);
+      document.getElementById('cd-m').textContent = pad(m);
+      document.getElementById('cd-s').textContent = pad(s);
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // ======================
+    // Tombol: Maps, RSVP, Ucapan
+    // ======================
+    const mapsBtn = document.getElementById('btn-maps');
+    mapsBtn.href = CONFIG.mapsUrl;
+
+    function buildWA(text){
+      return `https://wa.me/${CONFIG.waNumber}?text=${encodeURIComponent(text)}`;
+    }
+
+    const rsvpBtn = document.getElementById('btn-rsvp');
+    const msg = `Assalamualaikum, saya ${guestName} konfirmasi kehadiran untuk acara ${CONFIG.pasangan} pada ${CONFIG.tanggalDisplay} di ${CONFIG.lokasiDisplay}.`;
+    rsvpBtn.href = buildWA(msg);
+
+    const ucapanBtn = document.getElementById('btn-ucapan');
+    ucapanBtn.href = buildWA(CONFIG.ucapanWA);
+
+    // ======================
+    // Simpan ke Kalender (.ics download)
+    // ======================
+    const calBtn = document.getElementById('btn-add-calendar');
+    calBtn.addEventListener('click', () => {
+      // buat file ICS sederhana
+      const start = new Date(CONFIG.tanggalISO);
+      const end = new Date(start.getTime() + 3 * 60 * 60 * 1000); // +3 jam
+      function toICSDate(d){
+        const pad2=n=> String(n).padStart(2,'0');
+        return `${d.getUTCFullYear()}${pad2(d.getUTCMonth()+1)}${pad2(d.getUTCDate())}T${pad2(d.getUTCHours())}${pad2(d.getUTCMinutes())}${pad2(d.getUTCSeconds())}Z`;
+      }
+      const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Ersa Invitation//ID\nBEGIN:VEVENT\nUID:${Date.now()}@ersa-invite\nDTSTAMP:${toICSDate(new Date())}\nDTSTART:${toICSDate(start)}\nDTEND:${toICSDate(end)}\nSUMMARY:Acara ${CONFIG.pasangan}\nLOCATION:${CONFIG.lokasiDisplay}\nDESCRIPTION:Undangan ${CONFIG.pasangan}\nEND:VEVENT\nEND:VCALENDAR`;
+      const file = new Blob([ics],{type:'text/calendar'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(file);
+      a.download = `Undangan-${CONFIG.pasangan.replace(/\s+/g,'-')}.ics`;
+      a.click();
+    });
+
+    // ======================
+    // Musik latar & Share link
+    // ======================
+    const audio = document.getElementById('bgm');
+    const btnPlay = document.getElementById('btn-play');
+    btnPlay.addEventListener('click', async () => {
+      if(audio.paused){
+        try{ await audio.play(); btnPlay.textContent = 'Hentikan Musik ❚❚'; }catch(e){ alert('Gagal memutar audio: '+e.message); }
+      } else { audio.pause(); btnPlay.textContent = 'Putar Musik ▷'; }
+    });
+
+    const btnShare = document.getElementById('btn-share');
+    btnShare.addEventListener('click', async () => {
+      const url = window.location.href;
+      try{
+        await navigator.clipboard.writeText(url);
+        btnShare.textContent = 'Tersalin ✔';
+        setTimeout(()=>btnShare.textContent='Salin Link',1500);
+      }catch(e){
+        prompt('Salin link undangan:', url);
+      }
+    });
+
+    // ======================
+    // Salin nomor rekening
+    // ======================
+    document.getElementById('copy-rek').addEventListener('click', async ()=>{
+      try{
+        await navigator.clipboard.writeText(CONFIG.rekening);
+        alert('Nomor rekening tersalin. Terima kasih!');
+      }catch(e){
+        prompt('Salin nomor rekening berikut:', CONFIG.rekening);
+      }
+    });
+  </script>
+</body>
+</html>
